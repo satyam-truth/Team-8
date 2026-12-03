@@ -1,0 +1,27 @@
+[
+  {
+    "config_type": "SHARED_BUDGET",
+    "resource_id": "SHARED_BUDGET_001",
+    "resource_name": "Holiday Season Budget",
+    "shared_campaigns": [
+      "CAMPAIGN_001",
+      "CAMPAIGN_002"
+    ],
+    "details": {
+      "amount_micros": 150000000,
+      "delivery_method": "STANDARD"
+    }
+  },
+  {
+    "config_type": "PORTFOLIO_BID_STRATEGY",
+    "resource_id": "BID_STRATEGY_001",
+    "resource_name": "Maximize Conversions",
+    "shared_campaigns": [
+      "CAMPAIGN_001",
+      "CAMPAIGN_003"
+    ],
+    "details": {
+      "target_cpa_micros": 100000000
+    }
+  }
+]

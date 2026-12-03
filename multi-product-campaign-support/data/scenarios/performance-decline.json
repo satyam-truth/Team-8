@@ -1,0 +1,84 @@
+{
+  "scenario_id": "SCENARIO_003",
+  "name": "Performance Decline",
+  "description": "Significant drop in conversions and increase in CPA with statistical significance",
+  "issue_type": "PERFORMANCE_DECLINE",
+  "intake_request": {
+    "issue_description": "My campaigns are not delivering as expected and conversions dropped significantly over the past week",
+    "campaign_ids": ["CAMPAIGN_001", "CAMPAIGN_002", "CAMPAIGN_003"],
+    "customer_id": "1234567890",
+    "user_id": "user_001",
+    "urgency": "HIGH"
+  },
+  "expected_signals": {
+    "campaign_status": {
+      "CAMPAIGN_001": { "status": "ENABLED", "serving_status": "ELIGIBLE" },
+      "CAMPAIGN_002": { "status": "PAUSED", "serving_status": "PAUSED" },
+      "CAMPAIGN_003": { "status": "ENABLED", "serving_status": "LIMITED_BY_POLICY" }
+    },
+    "performance": {
+      "CAMPAIGN_001": {
+        "current": { "conversions": 45, "cpa": 100, "ctr": 4.0, "impression_share": 65 },
+        "previous": { "conversions": 62, "cpa": 83.87, "ctr": 4.5, "impression_share": 72 },
+        "significant_changes": ["conversions", "cpa", "ctr"]
+      },
+      "CAMPAIGN_002": {
+        "current": { "conversions": 0, "impressions": 0 },
+        "previous": { "conversions": 120, "impressions": 120000 }
+      },
+      "CAMPAIGN_003": {
+        "current": { "conversions": 2, "cpa": 150, "ctr": 1.0 },
+        "previous": { "conversions": 4, "cpa": 100, "ctr": 1.2 }
+      }
+    }
+  },
+  "expected_diagnosis": {
+    "root_cause": {
+      "issue_type": "PERFORMANCE_DECLINE",
+      "description": "Performance decline detected for campaign CAMPAIGN_001: 27% drop in conversions, 23% increase in CPA",
+      "primary_campaign_id": "CAMPAIGN_001",
+      "contributing_factors": ["conversions", "cpa", "ctr"]
+    },
+    "confidence": 78,
+    "recommended_tier": "SELF_HEAL",
+    "tier_rationale": "Performance diagnosis with 78% confidence. Guarded optimization with statistical validation required."
+  },
+  "expected_actions": [
+    {
+      "tier": "SELF_HEAL",
+      "action_type": "BID_ADJUSTMENT",
+      "description": "Adjust Bids",
+      "target_campaigns": ["CAMPAIGN_001"],
+      "parameters": { "adjustment_pct": -10, "bid_strategy_type": "MANUAL_CPC" },
+      "requires_approval": true,
+      "guardrails": {
+        "max_bid_change_pct": 15,
+        "requires_statistical_significance": true,
+        "min_confidence": 70,
+        "rollback_on_degradation": true
+      }
+    },
+    {
+      "tier": "SELF_HEAL",
+      "action_type": "BUDGET_REALLOCATION",
+      "description": "Reallocate Budget",
+      "target_campaigns": ["CAMPAIGN_001", "CAMPAIGN_004"],
+      "parameters": { "max_change_pct": 15 },
+      "requires_approval": true,
+      "guardrails": {
+        "max_budget_change_pct": 20,
+        "requires_statistical_significance": true
+      }
+    }
+  ],
+  "expected_validation": {
+    "status": "SUCCESS",
+    "overall_improvement": true,
+    "statistically_significant": true,
+    "key_metrics": {
+      "cpa": { "before": 100, "after": 88, "change_pct": -12 },
+      "conversions": { "before": 45, "after": 50, "change_pct": 11 }
+    }
+  },
+  "demo_notes": "Shows Tier 2 flow: performance analysis → guarded optimization → approval → statistical validation"
+}

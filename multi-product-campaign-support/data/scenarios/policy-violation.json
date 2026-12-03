@@ -1,0 +1,61 @@
+{
+  "scenario_id": "SCENARIO_002",
+  "name": "Policy Violation - Standard",
+  "description": "Ad disapproved for trademark violation, appealable",
+  "issue_type": "POLICY_VIOLATION",
+  "intake_request": {
+    "issue_description": "My search ads for CAMPAIGN_001 are disapproved and not serving",
+    "campaign_ids": ["CAMPAIGN_001"],
+    "customer_id": "1234567890",
+    "user_id": "user_001",
+    "urgency": "MEDIUM"
+  },
+  "expected_signals": {
+    "campaign_status": {
+      "CAMPAIGN_001": {
+        "status": "ENABLED",
+        "serving_status": "LIMITED_BY_POLICY",
+        "budget_status": "ACTIVE"
+      }
+    },
+    "policy_findings": {
+      "CAMPAIGN_001": {
+        "has_disapproved": true,
+        "has_restricted": false,
+        "findings": [
+          {
+            "resource_id": "AD_001",
+            "resource_type": "RESPONSIVE_SEARCH_AD",
+            "policy_topic": "TRADEMARK",
+            "status": "DISAPPROVED",
+            "appealable": true
+          }
+        ]
+      }
+    }
+  },
+  "expected_diagnosis": {
+    "root_cause": {
+      "issue_type": "POLICY_VIOLATION",
+      "description": "Ad disapproved for trademark violation",
+      "primary_campaign_id": "CAMPAIGN_001",
+      "contributing_factors": ["TRADEMARK_IN_AD_TEXT"]
+    },
+    "confidence": 90,
+    "recommended_tier": "SELF_SERVICE",
+    "tier_rationale": "Clear policy violation with known remediation. Appealable trademark issue."
+  },
+  "expected_actions": [
+    {
+      "tier": "SELF_SERVICE",
+      "action_type": "UPDATE_TARGETING",
+      "description": "Fix ad text to remove trademark term",
+      "target_campaigns": ["CAMPAIGN_001"],
+      "requires_approval": true,
+      "guardrails": {
+        "max_campaigns_per_action": 1
+      }
+    }
+  ],
+  "demo_notes": "Shows Tier 1 policy flow with remediation guidance (not auto-appeal)"
+}

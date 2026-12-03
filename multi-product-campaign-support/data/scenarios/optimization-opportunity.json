@@ -1,0 +1,66 @@
+{
+  "scenario_id": "SCENARIO_004",
+  "name": "Optimization Opportunity",
+  "description": "Healthy campaigns with low impression share and quality score improvement potential",
+  "issue_type": "OPTIMIZATION_OPPORTUNITY",
+  "intake_request": {
+    "issue_description": "Campaigns performing well but we want to scale and improve efficiency",
+    "campaign_ids": ["CAMPAIGN_004", "CAMPAIGN_005"],
+    "customer_id": "1234567890",
+    "user_id": "user_001",
+    "urgency": "LOW"
+  },
+  "expected_signals": {
+    "campaign_status": {
+      "CAMPAIGN_004": { "status": "ENABLED", "serving_status": "ELIGIBLE" },
+      "CAMPAIGN_005": { "status": "ENABLED", "serving_status": "LIMITED_BY_BUDGET" }
+    },
+    "performance": {
+      "CAMPAIGN_004": {
+        "current": { "impression_share": 55, "quality_score": 7, "cpa": 75, "roas": 4.33 },
+        "benchmarks": { "impression_share": 70, "quality_score": 8, "cpa": 65 }
+      },
+      "CAMPAIGN_005": {
+        "current": { "impression_share": 30, "quality_score": 6, "cpa": 100, "roas": 5.0 },
+        "benchmarks": { "impression_share": 55, "quality_score": 8, "cpa": 80 }
+      }
+    }
+  },
+  "expected_diagnosis": {
+    "root_cause": {
+      "issue_type": "OPTIMIZATION_OPPORTUNITY",
+      "description": "Optimization opportunities: Low impression share (CAMPAIGN_005: 30% vs 55% benchmark), Quality score improvements (CAMPAIGN_004: 7→8, CAMPAIGN_005: 6→8)",
+      "primary_campaign_id": "CAMPAIGN_005",
+      "contributing_factors": ["IMPRESSION_SHARE", "QUALITY_SCORE", "LOST_RANK"]
+    },
+    "confidence": 65,
+    "recommended_tier": "SELF_HEAL",
+    "tier_rationale": "Optimization opportunity with multiple improvement vectors. Guarded approach with approval gates."
+  },
+  "expected_actions": [
+    {
+      "tier": "SELF_HEAL",
+      "action_type": "BID_ADJUSTMENT",
+      "description": "Increase bids to capture lost impression share",
+      "target_campaigns": ["CAMPAIGN_005"],
+      "parameters": { "adjustment_pct": 10, "bid_strategy_type": "MANUAL_CPC" },
+      "requires_approval": true
+    },
+    {
+      "tier": "SELF_HEAL",
+      "action_type": "BUDGET_REALLOCATION",
+      "description": "Reallocate budget from lower to higher ROAS campaigns",
+      "target_campaigns": ["CAMPAIGN_004", "CAMPAIGN_005"],
+      "parameters": { "max_change_pct": 15 },
+      "requires_approval": true
+    },
+    {
+      "tier": "SELF_SERVICE",
+      "action_type": "UPDATE_TARGETING",
+      "description": "Add responsive search ad assets for quality score",
+      "target_campaigns": ["CAMPAIGN_004", "CAMPAIGN_005"],
+      "requires_approval": true
+    }
+  ],
+  "demo_notes": "Shows Tier 1/2 mix: simple config fixes (T1) + guarded optimizations (T2)"
+}

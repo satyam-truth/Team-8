@@ -1,0 +1,70 @@
+{
+  "scenario_id": "SCENARIO_001",
+  "name": "Campaign Not Serving",
+  "description": "Campaign shows 'Eligible' but delivers 0 impressions due to paused status",
+  "issue_type": "CAMPAIGN_NOT_SERVING",
+  "intake_request": {
+    "issue_description": "My brand campaign CAMPAIGN_001 shows eligible but has 0 impressions and no conversions for the past week",
+    "campaign_ids": ["CAMPAIGN_001"],
+    "customer_id": "1234567890",
+    "user_id": "user_001",
+    "urgency": "HIGH"
+  },
+  "expected_signals": {
+    "campaign_status": {
+      "CAMPAIGN_001": {
+        "status": "PAUSED",
+        "serving_status": "PAUSED",
+        "budget_status": "ACTIVE"
+      }
+    },
+    "policy_findings": {
+      "CAMPAIGN_001": {
+        "has_disapproved": false,
+        "has_restricted": false
+      }
+    },
+    "performance": {
+      "CAMPAIGN_001": {
+        "current": { "impressions": 0, "clicks": 0, "conversions": 0 },
+        "previous": { "impressions": 45000, "clicks": 1800, "conversions": 45 }
+      }
+    },
+    "billing": {
+      "account_status": "ACTIVE",
+      "has_payment_failure": false
+    }
+  },
+  "expected_diagnosis": {
+    "root_cause": {
+      "issue_type": "CAMPAIGN_NOT_SERVING",
+      "description": "Campaign CAMPAIGN_001 is PAUSED",
+      "primary_campaign_id": "CAMPAIGN_001",
+      "contributing_factors": ["MANUAL_PAUSE"]
+    },
+    "confidence": 95,
+    "recommended_tier": "SELF_SERVICE",
+    "tier_rationale": "High confidence with simple fix. Campaign is paused - resume action available."
+  },
+  "expected_actions": [
+    {
+      "tier": "SELF_SERVICE",
+      "action_type": "RESUME_PAUSED",
+      "description": "Resume Paused Campaign",
+      "target_campaigns": ["CAMPAIGN_001"],
+      "requires_approval": true,
+      "guardrails": {
+        "max_campaigns_per_action": 1
+      }
+    }
+  ],
+  "expected_validation": {
+    "status": "SUCCESS",
+    "overall_improvement": true,
+    "key_metrics": {
+      "impressions": { "before": 0, "after": 45000 },
+      "conversions": { "before": 0, "after": 45 }
+    }
+  },
+  "demo_notes": "Shows basic Tier 1 flow: intake → diagnosis → self-service action → validation"
+}

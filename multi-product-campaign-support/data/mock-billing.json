@@ -1,0 +1,44 @@
+{
+  "customer_id": "1234567890",
+  "account_status": "ACTIVE",
+  "payment_method_status": "VALID",
+  "current_balance_micros": -1500000000,
+  "credit_limit_micros": 50000000000,
+  "has_payment_failure": false,
+  "last_payment_date": "2024-11-28T10:00:00Z",
+  "budget_utilization_pct": 65.0,
+  "payment_methods": [
+    {
+      "id": "PAYMENT_001",
+      "type": "CREDIT_CARD",
+      "status": "VALID",
+      "is_primary": true
+    },
+    {
+      "id": "PAYMENT_002",
+      "type": "BANK_ACCOUNT",
+      "status": "VALID",
+      "is_primary": false
+    }
+  ],
+  "recent_transactions": [
+    {
+      "date": "2024-11-28",
+      "amount_micros": 15000000000,
+      "type": "PAYMENT",
+      "status": "COMPLETED"
+    },
+    {
+      "date": "2024-11-21",
+      "amount_micros": 12000000000,
+      "type": "PAYMENT",
+      "status": "COMPLETED"
+    },
+    {
+      "date": "2024-11-14",
+      "amount_micros": 10000000000,
+      "type": "PAYMENT",
+      "status": "COMPLETED"
+    }
+  ]
+}

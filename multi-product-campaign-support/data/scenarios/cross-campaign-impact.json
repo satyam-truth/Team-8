@@ -1,0 +1,86 @@
+{
+  "scenario_id": "SCENARIO_005",
+  "name": "Cross-Campaign Impact",
+  "description": "Pausing one campaign affects others through shared budget and portfolio bid strategy",
+  "issue_type": "CROSS_CAMPAIGN_IMPACT",
+  "intake_request": {
+    "issue_description": "Considering pausing CAMPAIGN_001 but concerned about impact on other campaigns sharing budget and bid strategy",
+    "campaign_ids": ["CAMPAIGN_001"],
+    "customer_id": "1234567890",
+    "user_id": "user_001",
+    "urgency": "MEDIUM"
+  },
+  "expected_signals": {
+    "campaign_status": {
+      "CAMPAIGN_001": { "status": "ENABLED", "serving_status": "ELIGIBLE" },
+      "CAMPAIGN_002": { "status": "PAUSED", "serving_status": "PAUSED" },
+      "CAMPAIGN_003": { "status": "ENABLED", "serving_status": "LIMITED_BY_POLICY" }
+    },
+    "shared_configs": [
+      {
+        "config_type": "SHARED_BUDGET",
+        "resource_id": "SHARED_BUDGET_001",
+        "resource_name": "Holiday Season Budget",
+        "shared_campaigns": ["CAMPAIGN_001", "CAMPAIGN_002"],
+        "details": { "amount_micros": 150000000, "delivery_method": "STANDARD" }
+      },
+      {
+        "config_type": "PORTFOLIO_BID_STRATEGY",
+        "resource_id": "BID_STRATEGY_001",
+        "resource_name": "Maximize Conversions",
+        "shared_campaigns": ["CAMPAIGN_001", "CAMPAIGN_003"],
+        "details": { "target_cpa_micros": 100000000 }
+      }
+    ]
+  },
+  "expected_diagnosis": {
+    "root_cause": {
+      "issue_type": "CROSS_CAMPAIGN_IMPACT",
+      "description": "Cross-campaign impact: 2 shared configurations affecting 3 campaigns (SHARED_BUDGET, PORTFOLIO_BID_STRATEGY)",
+      "primary_campaign_id": "CAMPAIGN_001",
+      "contributing_factors": ["SHARED_BUDGET", "PORTFOLIO_BID_STRATEGY"]
+    },
+    "confidence": 85,
+    "recommended_tier": "AGENT_ASSISTED",
+    "tier_rationale": "High cross-campaign blast radius (65/100). Shared budget and bid strategy require specialist impact assessment."
+  },
+  "expected_actions": [
+    {
+      "tier": "AGENT_ASSISTED",
+      "action_type": "SPECIALIST_REVIEW",
+      "description": "Specialist Review",
+      "target_campaigns": ["CAMPAIGN_001", "CAMPAIGN_002", "CAMPAIGN_003"],
+      "requires_approval": true,
+      "guardrails": {
+        "mandatory_human_review": true,
+        "impact_simulation_required": true
+      }
+    }
+  ],
+  "expected_escalation": {
+    "priority": "P2",
+    "specialist": "cross_product_specialist",
+    "estimated_effort_hours": 3.5,
+    "outstanding_questions": [
+      "Which shared configuration is causing the primary concern?",
+      "Can the shared budget be split without affecting CAMPAIGN_002?",
+      "Is a new portfolio bid strategy needed for CAMPAIGN_003?",
+      "What is the budget reallocation plan if CAMPAIGN_001 is paused?"
+    ],
+    "handoff_package": {
+      "symptoms": [
+        "User wants to pause CAMPAIGN_001",
+        "CAMPAIGN_001 shares budget with CAMPAIGN_002",
+        "CAMPAIGN_001 shares bid strategy with CAMPAIGN_003"
+      ],
+      "evidence": "Shared budget: Holiday Season Budget ($150/day) across CAMPAIGN_001, CAMPAIGN_002. Portfolio bid strategy: Maximize Conversions (tCPA $100) across CAMPAIGN_001, CAMPAIGN_003",
+      "cross_product_impact": {
+        "affected_campaigns": ["CAMPAIGN_001"],
+        "potentially_affected": ["CAMPAIGN_002", "CAMPAIGN_003"],
+        "blast_radius_score": 65,
+        "risk_level": "HIGH"
+      }
+    }
+  },
+  "demo_notes": "Shows Tier 3 flow: blast radius visualization → mandatory escalation → structured handoff package"
+}

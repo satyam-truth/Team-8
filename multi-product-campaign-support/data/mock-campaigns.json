@@ -1,0 +1,57 @@
+[
+  {
+    "customer_id": "1234567890",
+    "campaign_id": "CAMPAIGN_001",
+    "campaign_name": "Brand Campaign - US",
+    "status": "ENABLED",
+    "serving_status": "ELIGIBLE",
+    "budget_amount_micros": 50000000,
+    "budget_status": "ACTIVE",
+    "campaign_type": "SEARCH",
+    "advertising_channel_type": "SEARCH"
+  },
+  {
+    "customer_id": "1234567890",
+    "campaign_id": "CAMPAIGN_002",
+    "campaign_name": "Shopping Campaign - Holiday",
+    "status": "PAUSED",
+    "serving_status": "PAUSED",
+    "budget_amount_micros": 100000000,
+    "budget_status": "ACTIVE",
+    "campaign_type": "SHOPPING",
+    "advertising_channel_type": "SHOPPING"
+  },
+  {
+    "customer_id": "1234567890",
+    "campaign_id": "CAMPAIGN_003",
+    "campaign_name": "Display Remarketing",
+    "status": "ENABLED",
+    "serving_status": "LIMITED_BY_POLICY",
+    "budget_amount_micros": 25000000,
+    "budget_status": "ACTIVE",
+    "campaign_type": "DISPLAY",
+    "advertising_channel_type": "DISPLAY"
+  },
+  {
+    "customer_id": "1234567890",
+    "campaign_id": "CAMPAIGN_004",
+    "campaign_name": "Video Awareness",
+    "status": "ENABLED",
+    "serving_status": "ELIGIBLE",
+    "budget_amount_micros": 75000000,
+    "budget_status": "ACTIVE",
+    "campaign_type": "VIDEO",
+    "advertising_channel_type": "VIDEO"
+  },
+  {
+    "customer_id": "1234567890",
+    "campaign_id": "CAMPAIGN_005",
+    "campaign_name": "Performance Max - Retail",
+    "status": "ENABLED",
+    "serving_status": "LIMITED_BY_BUDGET",
+    "budget_amount_micros": 20000000,
+    "budget_status": "EXHAUSTED",
+    "campaign_type": "PERFORMANCE_MAX",
+    "advertising_channel_type": "MULTI_CHANNEL"
+  }
+]

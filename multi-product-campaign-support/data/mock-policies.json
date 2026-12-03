@@ -1,0 +1,61 @@
+[
+  {
+    "campaign_id": "CAMPAIGN_001",
+    "findings": [
+      {
+        "resource_id": "AD_001",
+        "resource_type": "RESPONSIVE_SEARCH_AD",
+        "policy_topic": "TRADEMARK",
+        "status": "DISAPPROVED",
+        "evidence": "Trademark term 'Google' in headline 1",
+        "appealable": true,
+        "external_policy_name": "Trademark Policy"
+      }
+    ]
+  },
+  {
+    "campaign_id": "CAMPAIGN_002",
+    "findings": []
+  },
+  {
+    "campaign_id": "CAMPAIGN_003",
+    "findings": [
+      {
+        "resource_id": "ASSET_001",
+        "resource_type": "IMAGE_ASSET",
+        "policy_topic": "ADULT_CONTENT",
+        "status": "DISAPPROVED",
+        "evidence": "Image flagged for suggestive content",
+        "appealable": false,
+        "external_policy_name": "Adult Content Policy"
+      },
+      {
+        "resource_id": "ASSET_002",
+        "resource_type": "IMAGE_ASSET",
+        "policy_topic": "ADULT_CONTENT",
+        "status": "DISAPPROVED",
+        "evidence": "Image flagged for suggestive content",
+        "appealable": false,
+        "external_policy_name": "Adult Content Policy"
+      }
+    ]
+  },
+  {
+    "campaign_id": "CAMPAIGN_004",
+    "findings": [
+      {
+        "resource_id": "VIDEO_001",
+        "resource_type": "VIDEO_ASSET",
+        "policy_topic": "COPYRIGHT",
+        "status": "APPROVED_LIMITED",
+        "evidence": "Background music may have copyright restrictions in some regions",
+        "appealable": true,
+        "external_policy_name": "Copyright Policy"
+      }
+    ]
+  },
+  {
+    "campaign_id": "CAMPAIGN_005",
+    "findings": []
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "CAMPAIGN_001": {
+    "current": {
+      "period": "7D",
+      "impressions": 45000,
+      "clicks": 1800,
+      "cost_micros": 4500000000,
+      "conversions": 45.0,
+      "conversion_value": 180000.0,
+      "ctr": 4.0,
+      "cpc": 2.5,
+      "cpa": 100.0,
+      "roas": 4.0,
+      "impression_share": 65.0,
+      "top_impression_share": 45.0,
+      "absolute_top_impression_share": 20.0
+    },
+    "previous": {
+      "period": "7D",
+      "impressions": 52000,
+      "clicks": 2340,
+      "cost_micros": 5200000000,
+      "conversions": 62.0,
+      "conversion_value": 248000.0,
+      "ctr": 4.5,
+      "cpc": 2.22,
+      "cpa": 83.87,
+      "roas": 4.77,
+      "impression_share": 72.0,
+      "top_impression_share": 52.0,
+      "absolute_top_impression_share": 25.0
+    }
+  },
+  "CAMPAIGN_002": {
+    "current": {
+      "period": "7D",
+      "impressions": 0,
+      "clicks": 0,
+      "cost_micros": 0,
+      "conversions": 0.0,
+      "conversion_value": 0.0,
+      "ctr": 0.0,
+      "cpc": 0.0,
+      "cpa": 0.0,
+      "roas": 0.0,
+      "impression_share": 0.0,
+      "top_impression_share": 0.0,
+      "absolute_top_impression_share": 0.0
+    },
+    "previous": {
+      "period": "7D",
+      "impressions": 120000,
+      "clicks": 3600,
+      "cost_micros": 8000000000,
+      "conversions": 120.0,
+      "conversion_value": 480000.0,
+      "ctr": 3.0,
+      "cpc": 2.22,
+      "cpa": 66.67,
+      "roas": 6.0,
+      "impression_share": 45.0,
+      "top_impression_share": 28.0,
+      "absolute_top_impression_share": 12.0
+    }
+  },
+  "CAMPAIGN_003": {
+    "current": {
+      "period": "7D",
+      "impressions": 15000,
+      "clicks": 150,
+      "cost_micros": 300000000,
+      "conversions": 2.0,
+      "conversion_value": 8000.0,
+      "ctr": 1.0,
+      "cpc": 2.0,
+      "cpa": 150.0,
+      "roas": 2.67,
+      "impression_share": 25.0,
+      "top_impression_share": 10.0,
+      "absolute_top_impression_share": 3.0
+    },
+    "previous": {
+      "period": "7D",
+      "impressions": 18000,
+      "clicks": 216,
+      "cost_micros": 400000000,
+      "conversions": 4.0,
+      "conversion_value": 16000.0,
+      "ctr": 1.2,
+      "cpc": 1.85,
+      "cpa": 100.0,
+      "roas": 4.0,
+      "impression_share": 30.0,
+      "top_impression_share": 15.0,
+      "absolute_top_impression_share": 5.0
+    }
+  },
+  "CAMPAIGN_004": {
+    "current": {
+      "period": "7D",
+      "impressions": 80000,
+      "clicks": 2400,
+      "cost_micros": 6000000000,
+      "conversions": 80.0,
+      "conversion_value": 320000.0,
+      "ctr": 3.0,
+      "cpc": 2.5,
+      "cpa": 75.0,
+      "roas": 4.33,
+      "impression_share": 55.0,
+      "top_impression_share": 35.0,
+      "absolute_top_impression_share": 15.0
+    },
+    "previous": {
+      "period": "7D",
+      "impressions": 85000,
+      "clicks": 2800,
+      "cost_micros": 7000000000,
+      "conversions": 85.0,
+      "conversion_value": 340000.0,
+      "ctr": 3.29,
+      "cpc": 2.5,
+      "cpa": 82.35,
+      "roas": 4.05,
+      "impression_share": 58.0,
+      "top_impression_share": 38.0,
+      "absolute_top_impression_share": 18.0
+    }
+  },
+  "CAMPAIGN_005": {
+    "current": {
+      "period": "7D",
+      "impressions": 25000,
+      "clicks": 500,
+      "cost_micros": 2000000000,
+      "conversions": 20.0,
+      "conversion_value": 100000.0,
+      "ctr": 2.0,
+      "cpc": 4.0,
+      "cpa": 100.0,
+      "roas": 5.0,
+      "impression_share": 30.0,
+      "top_impression_share": 18.0,
+      "absolute_top_impression_share": 8.0
+    },
+    "previous": {
+      "period": "7D",
+      "impressions": 50000,
+      "clicks": 1200,
+      "cost_micros": 4000000000,
+      "conversions": 40.0,
+      "conversion_value": 200000.0,
+      "ctr": 2.4,
+      "cpc": 3.33,
+      "cpa": 100.0,
+      "roas": 5.0,
+      "impression_share": 55.0,
+      "top_impression_share": 35.0,
+      "absolute_top_impression_share": 18.0
+    }
+  }
+}
